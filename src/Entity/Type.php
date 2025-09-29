@@ -16,19 +16,23 @@ class Type
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $no = null;
 
+    #[ORM\Column(length: 255)]
+    private ?string $Name = null;
+
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getNo(): ?string
+    
+    public function getName(): ?string
     {
-        return $this->no;
+        return $this->Name;
     }
 
-    public function setNo(?string $no): static
+    public function setName(string $Name): static
     {
-        $this->no = $no;
+        $this->Name = $Name;
 
         return $this;
     }

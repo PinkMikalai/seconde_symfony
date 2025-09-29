@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ArticleRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -32,11 +34,21 @@ class Article
     #[ORM\Column]
     private ?int $id_type = null;
 
+    #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'articles')]
+    private ?self $type = null;
+
+    /**
+     * @var Collection<int, self>
+     */
+    #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'type')]
+    private Collection $articles;
+
 
     public function __construct()
     {   
         // ici je gere l heure de creation
         $this->createdAt = new \DateTimeImmutable();
+        $this->articles = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -112,6 +124,48 @@ class Article
     public function setIdType(int $id_type): static
     {
         $this->id_type = $id_type;
+
+        return $this;
+    }
+
+    public function getType(): ?self
+    {
+        return $this->type;
+    }
+
+    public function setType(?self $type): static
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, self>
+     */
+    public function getArticles(): Collection
+    {
+        return $this->articles;
+    }
+
+    public function addArticle(self $article): static
+    {
+        if (!$this->articles->contains($article)) {
+            $this->articles->add($article);
+            $article->setType($this);
+        }
+
+        return $this;
+    }
+
+    public function removeArticle(self $article): static
+    {
+        if ($this->articles->removeElement($article)) {
+            // set the owning side to null (unless already changed)
+            if ($article->getType() === $this) {
+                $article->setType(null);
+            }
+        }
 
         return $this;
     }
