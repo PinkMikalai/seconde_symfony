@@ -3,10 +3,16 @@
 namespace App\Form;
 
 use App\Entity\Article;
+use App\Entity\Type;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
+use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+
+use function PHPSTORM_META\type;
 
 class ArticleType extends AbstractType
 {
@@ -14,8 +20,32 @@ class ArticleType extends AbstractType
     {
         $builder
             ->add('title')
-            ->add('content')
-            ->add('status')
+            ->add('content', TextareaType::class, 
+                [
+                    'label' => 'contenu',
+                    'attr' => [
+                        'ploceholder'=> 'redigez votre article'
+                    ]
+                ]
+            )
+            ->add('status', ChoiceType::class,
+                [
+                    'choices' =>[
+                        '1'=>'1',
+                        '2'=>'2',
+                        '3'=>'3'
+                    ],
+                    'label'=> 'Status',
+                    'placeholder'=>'votre status'
+                ])
+
+            ->add('type', EntityType::class,
+                [
+                    'class' => Type::class,
+                    'choice_label'=> 'name',
+                    'label'=> 'Type',
+                    'placeholder'=>'ton type'
+                ])
             ->add('submit', SubmitType::class)
         ;
     }

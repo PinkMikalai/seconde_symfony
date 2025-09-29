@@ -34,21 +34,14 @@ class Article
     #[ORM\Column]
     private ?int $id_type = null;
 
-    #[ORM\ManyToOne(targetEntity: self::class, inversedBy: 'articles')]
-    private ?self $type = null;
-
-    /**
-     * @var Collection<int, self>
-     */
-    #[ORM\OneToMany(targetEntity: self::class, mappedBy: 'type')]
-    private Collection $articles;
+    #[ORM\ManyToOne(inversedBy: 'articles')]
+    private ?Type $type = null;
 
 
     public function __construct()
     {   
         // ici je gere l heure de creation
         $this->createdAt = new \DateTimeImmutable();
-        $this->articles = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -128,45 +121,16 @@ class Article
         return $this;
     }
 
-    public function getType(): ?self
+    public function getType(): ?Type
     {
         return $this->type;
     }
 
-    public function setType(?self $type): static
+    public function setType(?Type $type): static
     {
         $this->type = $type;
 
         return $this;
     }
 
-    /**
-     * @return Collection<int, self>
-     */
-    public function getArticles(): Collection
-    {
-        return $this->articles;
-    }
-
-    public function addArticle(self $article): static
-    {
-        if (!$this->articles->contains($article)) {
-            $this->articles->add($article);
-            $article->setType($this);
-        }
-
-        return $this;
-    }
-
-    public function removeArticle(self $article): static
-    {
-        if ($this->articles->removeElement($article)) {
-            // set the owning side to null (unless already changed)
-            if ($article->getType() === $this) {
-                $article->setType(null);
-            }
-        }
-
-        return $this;
-    }
 }

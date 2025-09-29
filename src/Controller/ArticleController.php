@@ -49,6 +49,7 @@ final class ArticleController extends AbstractController
         {
             //je prepare 
             $emi->persist($article);
+
             // je cree
             $emi->flush();
             return $this->redirectToRoute('articles');
@@ -91,5 +92,5 @@ final class ArticleController extends AbstractController
             $emi->flush();
             return $this->redirectToRoute('articles');
         }
-    }
+    }   
 }
